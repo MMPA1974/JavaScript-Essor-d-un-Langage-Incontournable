@@ -44,6 +44,55 @@
             max-height: 90%;
             overflow-y: auto;
             position: relative;
+            border: 2px solid;
+            transition: all 0.3s ease-in-out;
+        }
+        /* Styles de couleurs vives pour les modals */
+        .modal-content.color-pink {
+            background-color: #fff0f5; /* Rose clair */
+            border-color: #ff69b4; /* Rose vif */
+        }
+        .modal-content.color-yellow {
+            background-color: #fff8e1; /* Jaune clair */
+            border-color: #ffc107; /* Jaune vif */
+        }
+        .modal-content.color-green {
+            background-color: #e8f5e9; /* Vert clair */
+            border-color: #4caf50; /* Vert vif */
+        }
+        .modal-content.color-purple {
+            background-color: #f3e5f5; /* Violet clair */
+            border-color: #9c27b0; /* Violet vif */
+        }
+        .modal-content.color-cyan {
+            background-color: #e0f7fa; /* Cyan clair */
+            border-color: #00bcd4; /* Cyan vif */
+        }
+        .modal-content.color-orange {
+            background-color: #fff3e0; /* Orange clair */
+            border-color: #ff9800; /* Orange vif */
+        }
+        .modal-content.color-red {
+            background-color: #ffebee; /* Rouge clair */
+            border-color: #f44336; /* Rouge vif */
+        }
+        .modal-content.color-blue {
+            background-color: #e3f2fd; /* Bleu clair */
+            border-color: #2196f3; /* Bleu vif */
+        }
+        .modal-content.color-teal {
+            background-color: #e0f2f1; /* Bleu-vert clair */
+            border-color: #00897b; /* Bleu-vert vif */
+        }
+
+        .modal-title-dynamic {
+            color: var(--dynamic-color);
+        }
+        .modal-button-dynamic {
+            background-color: var(--dynamic-color);
+        }
+        .modal-button-dynamic:hover {
+            filter: brightness(0.9);
         }
     </style>
 </head>
@@ -199,74 +248,72 @@
                 </div>
             </section>
 
-            <!-- Comment Apprendre JavaScript ? -->
+            <!-- NOUVELLE SECTION : Outils de Développement JavaScript -->
             <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">Comment Apprendre JavaScript ?</h2>
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">Les Outils de Développement JavaScript</h2>
                 <p class="text-center text-lg md:text-xl mb-8 max-w-3xl mx-auto">
-                    Il existe plusieurs approches pour commencer à coder, chacune avec ses propres outils.
+                    Que vous préfériez une approche légère ou un environnement tout-en-un, il existe un outil pour chaque besoin.
                 </p>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <!-- Voie 1 -->
-                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
-                        <h3 class="text-xl font-bold mb-2">Voie 1 : L'Éditeur de Texte</h3>
-                        <p class="text-base mb-4">
-                            Cette approche offre un contrôle total sur l'environnement de développement et est très légère. C'est idéal pour comprendre en profondeur le fonctionnement du code et les bases du langage.
-                        </p>
-                        <div class="text-left w-full space-y-2">
-                            <div class="flex items-center">
-                                <span class="mr-2 text-blue-600">↓</span>
-                                <span><strong>Outils populaires :</strong> <a href="https://code.visualstudio.com/" target="_blank" class="text-blue-600 hover:underline">VS Code</a>, <a href="https://www.sublimetext.com/" target="_blank" class="text-blue-600 hover:underline">Sublime Text</a>, <a href="https://atom-editor.cc/" target="_blank" class="text-blue-600 hover:underline">Atom</a></span>
-                            </div>
-                        </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- VS Code -->
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center"
+                         data-modal-title="VS Code"
+                         data-modal-content="<p><strong>Visual Studio Code.</strong> Un éditeur de code gratuit, léger et puissant de Microsoft. Il est très populaire grâce à son écosystème d'extensions massif qui le rend extrêmement personnalisable.</p><p class='mt-4'><strong>✅ Avantages :</strong> Gratuit, très rapide, large choix d'extensions, débogueur intégré. <br> <strong>❌ Inconvénients :</strong> Peut devenir lourd avec trop d'extensions, nécessite une configuration pour certains projets.</p><p class='mt-4'><strong>Lien :</strong> <a href='https://code.visualstudio.com/' target='_blank' class='text-blue-600 hover:underline'>Télécharger VS Code</a></p>"
+                         data-modal-color="teal">
+                        <span class="text-4xl mb-4">💻</span>
+                        <h4 class="text-lg font-bold mb-2">VS Code</h4>
+                        <p class="text-sm text-gray-500">L'éditeur de code le plus utilisé au monde.</p>
                     </div>
-                    <!-- Voie 2 -->
-                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
-                        <h3 class="text-xl font-bold mb-2">Voie 2 : Le Navigateur Web</h3>
-                        <p class="text-base mb-4">
-                            C'est un moyen rapide et efficace pour expérimenter et voir immédiatement le résultat de votre code. Pas besoin d'installation, tout est déjà là. C'est parfait pour les débutants.
-                        </p>
-                        <div class="text-left w-full space-y-2">
-                            <div class="flex items-center">
-                                <span class="mr-2 text-blue-600">↓</span>
-                                <span><strong>Outils populaires :</strong> Console de développement (F12), <a href="https://codepen.io/" target="_blank" class="text-blue-600 hover:underline">CodePen</a>, <a href="https://jsfiddle.net/" target="_blank" class="text-blue-600 hover:underline">JSFiddle</a></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
-            <!-- Un Passeport pour la Carrière -->
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">Un Passeport pour la Carrière</h2>
-                <p class="text-center text-lg md:text-xl mb-8 max-w-3xl mx-auto">
-                    La maîtrise de JavaScript ouvre les portes des entreprises les plus innovantes, des géants de la tech aux startups agiles.
-                </p>
-                <div class="flex flex-wrap justify-center items-center gap-8">
-                    <div class="interactive-card bg-white p-4 rounded-full shadow-md text-sm font-semibold"
-                        data-modal-title="Google"
-                        data-modal-content="<p>Google utilise JavaScript intensivement pour ses services comme Gmail, Google Maps et la suite Google Docs. L'entreprise est aussi le créateur du moteur JavaScript V8 qui est à la base de Node.js et du navigateur Chrome. Pour en savoir plus : <a href='https://about.google/' target='_blank' class='text-blue-600 hover:underline'>about.google</a></p>">
-                        Google
+                    <!-- Sublime Text -->
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center"
+                         data-modal-title="Sublime Text"
+                         data-modal-content="<p><strong>Sublime Text.</strong> Un éditeur de code très rapide et léger, réputé pour sa fluidité et ses fonctionnalités avancées comme la sélection multiple et le 'GoTo Anything'.</p><p class='mt-4'><strong>✅ Avantages :</strong> Extrêmement rapide, léger, personnalisable, idéal pour les gros fichiers. <br> <strong>❌ Inconvénients :</strong> Gratuit avec des pop-ups réguliers, moins d'extensions que VS Code.</p><p class='mt-4'><strong>Lien :</strong> <a href='https://www.sublimetext.com/' target='_blank' class='text-blue-600 hover:underline'>Télécharger Sublime Text</a></p>"
+                         data-modal-color="green">
+                        <span class="text-4xl mb-4">⚡</span>
+                        <h4 class="text-lg font-bold mb-2">Sublime Text</h4>
+                        <p class="text-sm text-gray-500">Un éditeur très rapide et léger.</p>
                     </div>
-                    <div class="interactive-card bg-white p-4 rounded-full shadow-md text-sm font-semibold"
-                        data-modal-title="Netflix"
-                        data-modal-content="<p>Netflix s'appuie sur JavaScript, notamment Node.js, pour ses services back-end et ses interfaces utilisateur. Ce choix technique leur a permis de construire une architecture modulaire et de déployer rapidement de nouvelles fonctionnalités. Pour en savoir plus : <a href='https://www.netflix.com/fr/' target='_blank' class='text-blue-600 hover:underline'>netflix.com</a></p>">
-                        Netflix
+
+                    <!-- Atom -->
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center"
+                         data-modal-title="Atom"
+                         data-modal-content="<p><strong>Atom.</strong> Un éditeur de texte open source et hackable développé par GitHub. Il est entièrement personnalisable et est apprécié pour son intégration à Git et son grand nombre de thèmes.</p><p class='mt-4'><strong>✅ Avantages :</strong> Très personnalisable, open source, bonne intégration de Git. <br> <strong>❌ Inconvénients :</strong> Moins performant et plus lent que ses concurrents.</p><p class='mt-4'><strong>Lien :</strong> <a href='https://atom-editor.cc/' target='_blank' class='text-blue-600 hover:underline'>Télécharger Atom</a></p>"
+                         data-modal-color="purple">
+                        <span class="text-4xl mb-4">⚛️</span>
+                        <h4 class="text-lg font-bold mb-2">Atom</h4>
+                        <p class="text-sm text-gray-500">L'éditeur open source et personnalisable.</p>
                     </div>
-                    <div class="interactive-card bg-white p-4 rounded-full shadow-md text-sm font-semibold"
-                        data-modal-title="Meta"
-                        data-modal-content="<p>Anciennement Facebook, Meta a créé la bibliothèque React.js pour ses propres besoins. La plupart des interfaces de Facebook et d'Instagram sont construites avec React. Meta continue d'être un acteur majeur de l'écosystème JavaScript. Pour en savoir plus : <a href='https://about.meta.com/' target='_blank' class='text-blue-600 hover:underline'>about.meta.com</a></p>">
-                        Meta
+
+                    <!-- Console de développement -->
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center"
+                         data-modal-title="Console de développement"
+                         data-modal-content="<p>Intégrée à tous les navigateurs web modernes, c'est l'outil parfait pour tester des snippets de code, déboguer des scripts et inspecter l'environnement du navigateur.</p><p class='mt-4'><strong>✅ Avantages :</strong> Aucun téléchargement, permet de tester du code en direct, essentiel pour le débogage. <br> <strong>❌ Inconvénients :</strong> Moins adapté aux gros projets, l'expérience de développement est limitée.</p><p class='mt-4'><strong>Accès :</strong> Appuyez sur <code>F12</code> dans votre navigateur.</p>"
+                         data-modal-color="blue">
+                        <span class="text-4xl mb-4">🔍</span>
+                        <h4 class="text-lg font-bold mb-2">Console de dev</h4>
+                        <p class="text-sm text-gray-500">Un outil de débogage intégré au navigateur.</p>
                     </div>
-                    <div class="interactive-card bg-white p-4 rounded-full shadow-md text-sm font-semibold"
-                        data-modal-title="Uber"
-                        data-modal-content="<p>Uber utilise Node.js pour son architecture de microservices, ce qui leur permet de gérer des millions de requêtes en temps réel de manière efficace. Le choix de JavaScript a aidé Uber à être performant et scalable. Pour en savoir plus : <a href='https://www.uber.com/fr/fr/' target='_blank' class='text-blue-600 hover:underline'>uber.com</a></p>">
-                        Uber
+
+                    <!-- CodePen -->
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center"
+                         data-modal-title="CodePen"
+                         data-modal-content="<p><strong>CodePen.</strong> Un éditeur de code en ligne et une communauté de développeurs. C'est idéal pour créer et partager de petits bouts de code (HTML, CSS, JavaScript) en temps réel.</p><p class='mt-4'><strong>✅ Avantages :</strong> Pas d'installation, permet de partager facilement du code, parfait pour les prototypes rapides. <br> <strong>❌ Inconvénients :</strong> Non adapté aux applications complexes, dépend de la connexion internet.</p><p class='mt-4'><strong>Lien :</strong> <a href='https://codepen.io/' target='_blank' class='text-blue-600 hover:underline'>Visiter CodePen</a></p>"
+                         data-modal-color="red">
+                        <span class="text-4xl mb-4">✍️</span>
+                        <h4 class="text-lg font-bold mb-2">CodePen</h4>
+                        <p class="text-sm text-gray-500">Un bac à sable de code en ligne.</p>
                     </div>
-                    <div class="interactive-card bg-white p-4 rounded-full shadow-md text-sm font-semibold"
-                        data-modal-title="Airbnb"
-                        data-modal-content="<p>Airbnb a été l'un des premiers grands adoptants de React et de Node.js, passant de Ruby on Rails à un environnement JavaScript complet pour améliorer les performances et l'expérience utilisateur. Pour en savoir plus : <a href='https://www.airbnb.fr/' target='_blank' class='text-blue-600 hover:underline'>airbnb.fr</a></p>">
-                        Airbnb
+
+                    <!-- JSFiddle -->
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center"
+                         data-modal-title="JSFiddle"
+                         data-modal-content="<p><strong>JSFiddle.</strong> Un autre éditeur de code en ligne, très simple et direct. Il permet de tester du code JavaScript, HTML et CSS rapidement, avec une interface minimaliste.</p><p class='mt-4'><strong>✅ Avantages :</strong> Très simple d'utilisation, utile pour les tests rapides et le partage de code. <br> <strong>❌ Inconvénients :</strong> Interface plus ancienne, moins de fonctionnalités que CodePen.</p><p class='mt-4'><strong>Lien :</strong> <a href='https://jsfiddle.net/' target='_blank' class='text-blue-600 hover:underline'>Visiter JSFiddle</a></p>"
+                         data-modal-color="orange">
+                        <span class="text-4xl mb-4">🧪</span>
+                        <h4 class="text-lg font-bold mb-2">JSFiddle</h4>
+                        <p class="text-sm text-gray-500">Un outil pour tester du code en ligne.</p>
                     </div>
                 </div>
             </section>
@@ -274,30 +321,127 @@
             <!-- Section Glossaire -->
             <section class="mb-12 bg-gray-200 p-8 rounded-xl shadow-lg">
                 <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">Glossaire des Acronymes</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-white p-4 rounded-xl shadow-md">
-                        <h4 class="font-bold">HTML</h4>
-                        <p class="text-sm">HyperText Markup Language. Le langage de balisage pour structurer le contenu d'une page web.</p>
+                <p class="text-center text-lg md:text-xl mb-8 max-w-3xl mx-auto">Cliquez sur un acronyme pour en savoir plus.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="JSON"
+                         data-modal-content="<p><strong>JavaScript Object Notation.</strong> Un format léger d'échange de données, très utilisé pour la communication entre serveurs et applications web. Sa structure est lisible par les humains et facile à analyser par les machines.</p><p class='mt-2 text-sm text-gray-500'>Exemple : <code>{ &quot;nom&quot;: &quot;Alice&quot;, &quot;âge&quot;: 30 }</code></p>"
+                         data-modal-color="pink">
+                        <h4 class="font-bold text-lg">JSON</h4>
                     </div>
-                    <div class="bg-white p-4 rounded-xl shadow-md">
-                        <h4 class="font-bold">CSS</h4>
-                        <p class="text-sm">Cascading Style Sheets. Le langage utilisé pour définir le style et la mise en page d'une page web.</p>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="AJAX"
+                         data-modal-content="<p><strong>Asynchronous JavaScript and XML.</strong> Une technique pour mettre à jour une partie d'une page web sans la recharger entièrement, en échangeant des données avec le serveur de manière asynchrone.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Charger de nouveaux articles sur une page de blog sans rafraîchir.</p>"
+                         data-modal-color="yellow">
+                        <h4 class="font-bold text-lg">AJAX</h4>
                     </div>
-                    <div class="bg-white p-4 rounded-xl shadow-md">
-                        <h4 class="font-bold">API</h4>
-                        <p class="text-sm">Application Programming Interface. Une interface qui permet à deux logiciels de communiquer entre eux.</p>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="REST"
+                         data-modal-content="<p><strong>Representational State Transfer.</strong> Un style d'architecture pour les systèmes hypermédia distribués, souvent utilisé pour la conception d'API. Les API REST utilisent des requêtes HTTP pour interagir avec des ressources.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Une requête <code>GET /users/123</code> pour récupérer les données de l'utilisateur 123.</p>"
+                         data-modal-color="green">
+                        <h4 class="font-bold text-lg">REST</h4>
                     </div>
-                    <div class="bg-white p-4 rounded-xl shadow-md">
-                        <h4 class="font-bold">DOM</h4>
-                        <p class="text-sm">Document Object Model. Une représentation structurée d'un document HTML, permettant à JavaScript d'accéder et de modifier son contenu.</p>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="CLI"
+                         data-modal-content="<p><strong>Command-Line Interface.</strong> Une interface utilisateur basée sur du texte, où les commandes sont tapées pour interagir avec un programme. C'est le mode de fonctionnement de nombreux outils de développement JavaScript comme NPM ou Git.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Utiliser la commande <code>npm install</code> dans un terminal.</p>"
+                         data-modal-color="purple">
+                        <h4 class="font-bold text-lg">CLI</h4>
                     </div>
-                    <div class="bg-white p-4 rounded-xl shadow-md">
-                        <h4 class="font-bold">IDE</h4>
-                        <p class="text-sm">Integrated Development Environment. Un logiciel qui combine un éditeur de texte, un débogueur et d'autres outils pour faciliter le développement.</p>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="NPM"
+                         data-modal-content="<p><strong>Node Package Manager.</strong> Le gestionnaire de paquets par défaut pour l'environnement d'exécution Node.js. Il permet d'installer, de partager et de gérer les bibliothèques et les dépendances des projets JavaScript.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Utiliser <code>npm install react</code> pour ajouter React à un projet.</p>"
+                         data-modal-color="cyan">
+                        <h4 class="font-bold text-lg">NPM</h4>
                     </div>
-                    <div class="bg-white p-4 rounded-xl shadow-md">
-                        <h4 class="font-bold">POO</h4>
-                        <p class="text-sm">Programmation Orientée Objet. Un paradigme de programmation basé sur le concept d'objets, qui peuvent contenir des données et du code.</p>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="ECMAScript"
+                         data-modal-content="<p>Le standard sur lequel est basé le langage JavaScript. Les nouvelles versions (ES6, ES2020...) apportent régulièrement de nouvelles fonctionnalités et syntaxes au langage.</p><p class='mt-2 text-sm text-gray-500'>Exemple : La syntaxe des classes et les fonctions fléchées (<code>=></code>) ont été ajoutées dans une version récente d'ECMAScript.</p>"
+                         data-modal-color="orange">
+                        <h4 class="font-bold text-lg">ECMAScript</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="JIT"
+                         data-modal-content="<p><strong>Just-In-Time Compilation.</strong> Une méthode de compilation qui s'effectue au moment de l'exécution du programme plutôt qu'avant. Les moteurs JavaScript modernes comme V8 (Chrome) utilisent la compilation JIT pour optimiser la performance.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Le moteur V8 compile le code JavaScript fréquemment utilisé en code machine optimisé à la volée.</p>"
+                         data-modal-color="red">
+                        <h4 class="font-bold text-lg">JIT</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="POO"
+                         data-modal-content="<p><strong>Programmation Orientée Objet.</strong> Un paradigme de programmation basé sur le concept d'objets. En JavaScript, la POO est implémentée via des prototypes et, plus récemment, des classes.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Créer une classe <code>Utilisateur</code> avec des propriétés comme <code>nom</code> et des méthodes comme <code>saluer()</code>.</p>"
+                         data-modal-color="blue">
+                        <h4 class="font-bold text-lg">POO</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="DOM"
+                         data-modal-content="<p><strong>Document Object Model.</strong> Une représentation structurée d'un document HTML. C'est l'interface qui permet à JavaScript d'accéder, de manipuler et de modifier le contenu, la structure et le style d'une page web.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Utiliser <code>document.getElementById('mon-element')</code> pour modifier un élément sur la page.</p>"
+                         data-modal-color="pink">
+                        <h4 class="font-bold text-lg">DOM</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="ESLint"
+                         data-modal-content="<p>Un outil de linting (analyse statique du code) pour JavaScript. Il aide les développeurs à trouver les erreurs, à respecter les bonnes pratiques de codage et à maintenir un style de code cohérent.</p><p class='mt-2 text-sm text-gray-500'>Exemple : ESLint peut vous avertir si vous utilisez une variable non déclarée ou si vous ne suivez pas une convention de nommage spécifique.</p>"
+                         data-modal-color="yellow">
+                        <h4 class="font-bold text-lg">ESLint</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="Webpack"
+                         data-modal-content="<p>Un 'module bundler' pour JavaScript. Il prend tous vos fichiers JavaScript (et d'autres ressources comme CSS et images) et les regroupe en un ou plusieurs fichiers optimisés pour le navigateur.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Regrouper tous les fichiers d'un projet React en un seul fichier <code>bundle.js</code> pour la production.</p>"
+                         data-modal-color="green">
+                        <h4 class="font-bold text-lg">Webpack</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="IDE"
+                         data-modal-content="<p><strong>Integrated Development Environment.</strong> Un logiciel qui combine un éditeur de texte, un débogueur et d'autres outils pour faciliter le développement. Des IDE populaires pour JavaScript incluent Visual Studio Code et WebStorm.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Visual Studio Code est un IDE très populaire pour le développement web et JavaScript.</p>"
+                         data-modal-color="purple">
+                        <h4 class="font-bold text-lg">IDE</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="API"
+                         data-modal-content="<p><strong>Application Programming Interface.</strong> Un ensemble de définitions et de protocoles qui permet à différents logiciels de communiquer entre eux.</p><p class='mt-2 text-sm text-gray-500'>Exemple : L'API de Google Maps permet à votre application d'afficher une carte.</p>"
+                         data-modal-color="cyan">
+                        <h4 class="font-bold text-lg">API</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="SPA"
+                         data-modal-content="<p><strong>Single-Page Application.</strong> Une application web qui se charge sur une seule page HTML et met à jour dynamiquement le contenu en fonction des actions de l'utilisateur, sans recharger la page entière. Les frameworks comme React, Angular et Vue sont parfaits pour créer des SPA.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Gmail ou Facebook sont des exemples de SPA.</p>"
+                         data-modal-color="orange">
+                        <h4 class="font-bold text-lg">SPA</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="UI"
+                         data-modal-content="<p><strong>User Interface.</strong> L'ensemble des éléments graphiques (boutons, icônes, menus) avec lesquels un utilisateur interagit. En développement web, l'UI est souvent construite avec du HTML, du CSS et du JavaScript.</p><p class='mt-2 text-sm text-gray-500'>Exemple : La conception d'une UI conviviale et intuitive est cruciale pour une bonne expérience utilisateur.</p>"
+                         data-modal-color="red">
+                        <h4 class="font-bold text-lg">UI</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="UX"
+                         data-modal-content="<p><strong>User Experience.</strong> L'expérience globale qu'un utilisateur a lorsqu'il interagit avec une application ou un site web. L'UX englobe la facilité d'utilisation, l'accessibilité et la satisfaction générale.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Un site avec une navigation claire et des temps de chargement rapides offre une bonne UX.</p>"
+                         data-modal-color="blue">
+                        <h4 class="font-bold text-lg">UX</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="CDN"
+                         data-modal-content="<p><strong>Content Delivery Network.</strong> Un réseau de serveurs répartis géographiquement qui stocke des copies de contenu web (comme des bibliothèques JavaScript ou des images) pour les livrer plus rapidement aux utilisateurs, en fonction de leur emplacement.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Utiliser un CDN pour charger la bibliothèque jQuery afin que le visiteur la reçoive depuis le serveur le plus proche.</p>"
+                         data-modal-color="pink">
+                        <h4 class="font-bold text-lg">CDN</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="Sass"
+                         data-modal-content="<p><strong>Syntactically Awesome Style Sheets.</strong> Un préprocesseur CSS qui ajoute des fonctionnalités comme les variables, les fonctions et les mixins pour écrire des feuilles de style plus organisées et plus puissantes.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Utiliser une variable <code>$primary-color</code> pour ne pas avoir à réécrire une couleur plusieurs fois.</p>"
+                         data-modal-color="yellow">
+                        <h4 class="font-bold text-lg">Sass</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="HTTP"
+                         data-modal-content="<p><strong>Hypertext Transfer Protocol.</strong> Le protocole de communication utilisé par le web pour échanger des données entre le navigateur web de l'utilisateur et le serveur web. Il est à la base de toutes les communications sur internet.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Une requête HTTP est envoyée chaque fois que vous cliquez sur un lien pour charger une nouvelle page.</p>"
+                         data-modal-color="green">
+                        <h4 class="font-bold text-lg">HTTP</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md interactive-card"
+                         data-modal-title="HTTPS"
+                         data-modal-content="<p><strong>Hypertext Transfer Protocol Secure.</strong> Une version sécurisée de HTTP qui chiffre les données transmises. Il garantit la confidentialité et l'intégrité des données échangées entre le navigateur et le serveur.</p><p class='mt-2 text-sm text-gray-500'>Exemple : Les sites de commerce en ligne et les services bancaires utilisent toujours HTTPS.</p>"
+                         data-modal-color="purple">
+                        <h4 class="font-bold text-lg">HTTPS</h4>
                     </div>
                 </div>
             </section>
@@ -305,6 +449,7 @@
             <!-- Pied de page -->
             <footer class="text-center text-gray-500 mt-12 p-4 border-t border-gray-300">
                 <p class="text-sm">Infographie conçue pour explorer les fondamentaux et l'impact de JavaScript.</p>
+                <p class="text-xs mt-2">Signé par <span class="font-bold text-blue-600">Mathilde Martine PAISLEY l'énervante 🤭</span></p>
             </footer>
 
         </div>
@@ -312,9 +457,9 @@
         <!-- Modal pour afficher les informations détaillées -->
         <div id="info-modal" class="modal-overlay hidden">
             <div class="modal-content text-center">
-                <h3 id="modal-title" class="text-2xl font-bold mb-4 text-blue-600"></h3>
+                <h3 id="modal-title" class="text-2xl font-bold mb-4"></h3>
                 <div id="modal-content" class="text-base text-gray-700"></div>
-                <button id="close-modal" class="mt-6 px-4 py-2 bg-blue-600 text-white rounded-md shadow-md hover:bg-blue-700 transition">Fermer</button>
+                <button id="close-modal" class="mt-6 px-4 py-2 text-white rounded-md shadow-md transition">Fermer</button>
             </div>
         </div>
 
@@ -323,16 +468,40 @@
             // Attend que le contenu du DOM soit entièrement chargé avant d'exécuter le script
             document.addEventListener('DOMContentLoaded', () => {
                 const modal = document.getElementById('info-modal');
+                const modalContent = modal.querySelector('.modal-content');
                 const modalTitle = document.getElementById('modal-title');
-                const modalContent = document.getElementById('modal-content');
+                const modalTextContent = document.getElementById('modal-content');
                 const closeModalBtn = document.getElementById('close-modal');
                 const interactiveCards = document.querySelectorAll('.interactive-card');
                 const modalOverlay = document.querySelector('.modal-overlay');
 
+                // Mapping des couleurs pour les classes Tailwind
+                const colorMap = {
+                    'pink': '#ff69b4',
+                    'yellow': '#ffc107',
+                    'green': '#4caf50',
+                    'purple': '#9c27b0',
+                    'cyan': '#00bcd4',
+                    'orange': '#ff9800',
+                    'red': '#f44336',
+                    'blue': '#2196f3',
+                    'teal': '#00897b'
+                };
+
                 // Fonction pour ouvrir le modal
-                const openModal = (title, content) => {
+                const openModal = (title, content, colorName) => {
                     modalTitle.textContent = title;
-                    modalContent.innerHTML = content;
+                    modalTextContent.innerHTML = content;
+                    
+                    // Réinitialise toutes les classes de couleur et ajoute la nouvelle
+                    modalContent.classList.remove('color-pink', 'color-yellow', 'color-green', 'color-purple', 'color-cyan', 'color-orange', 'color-red', 'color-blue', 'color-teal');
+                    modalContent.classList.add(`color-${colorName}`);
+
+                    // Met à jour les couleurs du titre et du bouton de manière dynamique
+                    const colorValue = colorMap[colorName] || '#2196f3'; // Bleu par défaut si non trouvé
+                    modalTitle.style.color = colorValue;
+                    closeModalBtn.style.backgroundColor = colorValue;
+                    
                     modal.classList.remove('hidden');
                 };
 
@@ -346,7 +515,8 @@
                     card.addEventListener('click', () => {
                         const title = card.dataset.modalTitle;
                         const content = card.dataset.modalContent;
-                        openModal(title, content);
+                        const color = card.dataset.modalColor;
+                        openModal(title, content, color);
                     });
                 });
 
